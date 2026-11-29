@@ -58,6 +58,23 @@ services:
     environment:
       TZ: America/New_York
 
+  matter-server:
+    container_name: home-assistant-matter-server
+    image: "{{ home_assistant_matter_server_image }}"
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - home_assistant_matter_server_data:/data
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro
+    restart: unless-stopped
+    environment:
+      TZ: America/New_York
+      PORT: "{{ home_assistant_matter_server_port }}"
+      NOBLE_BINDINGS: dbus
+      BLUETOOTH_ADAPTER: "{{ home_assistant_matter_server_bluetooth_adapter }}"
+
 volumes:
   home_assistant_config:
     name: home_assistant_config
@@ -67,3 +84,5 @@ volumes:
     name: home_assistant_piper_data
   home_assistant_music_assistant_data:
     name: home_assistant_music_assistant_data
+  home_assistant_matter_server_data:
+    name: home_assistant_matter_server_data

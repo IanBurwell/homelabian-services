@@ -23,21 +23,45 @@
   roles:
     # General setup
     - role: common-mini
+      tags:
+        - common-mini
     - role: tailscale_exit_node
+      tags:
+        - tailscale_exit_node
     - role: docker
+      tags:
+        - docker
 
     # Docker services
     - role: immich
+      tags:
+        - immich
     - role: actual_budget
+      tags:
+        - actual_budget
     - role: frigate
+      tags:
+        - frigate
     - role: homarr
+      tags:
+        - homarr
     - role: obsidian_livesync
+      tags:
+        - obsidian_livesync
     - role: home_assistant
+      tags:
+        - home_assistant
     - role: piper_recording_studio
+      tags:
+        - piper_recording_studio
     - role: watchtower
+      tags:
+        - watchtower
 
     # Baremetal services
     - role: borgmatic
+      tags:
+        - borgmatic
       borgmatic_source_directories:
         - /home
         - "{{ docker_volumes_storage_path }}"
@@ -51,3 +75,6 @@
 
     # Serve all services via Tailscale
     - role: tailscale_serve
+      tags:
+        - always
+        - tailscale_serve

@@ -23,6 +23,7 @@ This repo uses ansible to configure a base homelabian-mini server, adding variou
 - `ansible all -m ansible.builtin.shell -a "/sbin/reboot"` - reboot all servers in inventory
 - `ansible-vault encrypt_string 'var_content' --name 'variable_name'` - generate an encrypted string variable
 - `ansible-lint playbooks/deploy.yml` - check validity of a playbook
+- `ansible-playbook playbooks/deploy.yml --tags home_assistant` - deploy only a specific role (e.g., `home_assistant`) and its Tailscale Serve config
 - Add `--check` to a playbook run to test it and not make any real changes
 - `ansible-galaxy install -r requirements.yml` - Dependencies install (auto run in the devcontainer)
 
